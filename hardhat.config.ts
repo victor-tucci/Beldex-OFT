@@ -10,6 +10,7 @@ import 'hardhat-contract-sizer'
 import '@nomiclabs/hardhat-ethers'
 import '@layerzerolabs/toolbox-hardhat'
 import "@nomicfoundation/hardhat-verify";
+import "@openzeppelin/hardhat-upgrades";
 
 import { HardhatUserConfig, HttpNetworkAccountsUserConfig } from 'hardhat/types'
 
@@ -35,11 +36,6 @@ const accounts: HttpNetworkAccountsUserConfig | undefined = MNEMONIC
       ? [PRIVATE_KEY]
       : undefined
 
-const baseaccounts: HttpNetworkAccountsUserConfig | undefined = MNEMONIC
-    ? { mnemonic: MNEMONIC }
-    : PRIVATE_KEY_BASE
-      ? [PRIVATE_KEY_BASE]
-      : undefined
 
 console.log(`Using accounts config: ${accounts != null ? JSON.stringify(accounts) : 'none'}`)
 
@@ -67,26 +63,34 @@ const config: HardhatUserConfig = {
         ],
     },
     networks: {
-        'base-sepolia-testnet': {
-            eid: EndpointId.BASESEP_V2_TESTNET,
-            url: process.env.RPC_URL_BASE_SEPOLIA || 'https://sepolia.base.org',
-            baseaccounts,
-        },
-        'sepolia-testnet': {
-            eid: EndpointId.SEPOLIA_V2_TESTNET,
-            url: process.env.RPC_URL_BASE_SEPOLIA || 'https://1rpc.io/sepolia',
-            accounts,
-        },
+        // 'base-sepolia-testnet': {
+        //     eid: EndpointId.BASESEP_V2_TESTNET,
+        //     url: process.env.RPC_URL_BASE_SEPOLIA || 'https://base-sepolia.gateway.tenderly.co',
+        //     accounts,
+        //     safeConfig: {
+        //         safeUrl: 'https://api.safe.global/tx-service/basesep', // URL of the Safe Transaction Service for the network
+        //         safeAddress: '0xd94903fAd9510228094b9c81Db9BBb2d2351B547' // Address of the Safe wallet for the network
+        //     },
+        // },
+        // 'sepolia-testnet': {
+        //     eid: EndpointId.SEPOLIA_V2_TESTNET,
+        //     url: process.env.RPC_URL_BASE_SEPOLIA || 'https://ethereum-sepolia-rpc.publicnode.com',
+        //     accounts,
+        //     // safeConfig: {
+        //     //     safeUrl: 'https://api.safe.global/tx-service/sep', // URL of the Safe Transaction Service for the network
+        //     //     safeAddress: '0xCc462b02DAa187B1d3Ba0ce823260794AD9Aaf38' // Address of the Safe wallet for the network
+        //     // },
+        // },
         'bsc-testnet': {
             eid: EndpointId.BSC_V2_TESTNET,
             url: process.env.RPC_URL_BSC || 'https://bsc-testnet-rpc.publicnode.com',
             accounts,
         },
-        'polygonAmoy': {
-            eid: EndpointId.AMOY_V2_TESTNET,
-            url: process.env.RPC_URL_AMOY || 'https://polygon-amoy.drpc.org',
-            accounts,
-        },
+        // 'polygonAmoy': {
+        //     eid: EndpointId.AMOY_V2_TESTNET,
+        //     url: process.env.RPC_URL_AMOY || 'https://polygon-amoy.drpc.org',
+        //     accounts,
+        // },
         hardhat: {
             // Need this for testing because TestHelperOz5.sol is exceeding the compiled contract size limit
             allowUnlimitedContractSize: true,
@@ -102,15 +106,15 @@ const config: HardhatUserConfig = {
     },
     etherscan: {
         apiKey: {
-            bscTestnet: process.env.API_KEY || '', // your key from polygonscan.com
+            "bsc-testnet": process.env.API_KEY || '', // your key from polygonscan.com
         },
         customChains: [
             {
             network: "bsc-testnet",       // must match your --network name
-            chainId: 97,               // ✅ REQUIRED for V2 API
+            chainId: 97,          // ✅ REQUIRED for V2 API
             urls: {
-                apiURL: "https://api.etherscan.io/v2/api?chainid=97", // Polygon Amoy V2 API endpoint
-                browserURL: "https://amoy.polygonscan.com"      // Explorer base URL
+                apiURL: "https://api.etherscan.io/v2/api?chainid=97", // Sepolia V2 API endpoint
+                browserURL: "https://sepolia.etherscan.io/"      // Explorer base URL
             },
             },
         ],

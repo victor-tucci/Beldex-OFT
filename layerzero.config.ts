@@ -25,20 +25,20 @@ const bscContract: OmniPointHardhat = {
     contractName: 'BELDEX',
 }
 
-const etheriumContract: OmniPointHardhat = {
-    eid: EndpointId.SEPOLIA_V2_TESTNET,
-    contractName: 'BELDEX',
-}
-
-// const baseContract: OmniPointHardhat = {
-//     eid: EndpointId.BASESEP_V2_TESTNET,
+// const etheriumContract: OmniPointHardhat = {
+//     eid: EndpointId.SEPOLIA_V2_TESTNET,
 //     contractName: 'BELDEX',
 // }
 
-const polygonContract: OmniPointHardhat = {
-    eid: EndpointId.AMOY_V2_TESTNET,
-    contractName: 'BELDEX',
-}
+// const baseContract: OmniPointHardhat = {
+//     eid: EndpointId.BASESEP_V2_TESTNET,
+//     contractName: 'RONIN',
+// }
+
+// const polygonContract: OmniPointHardhat = {
+//     eid: EndpointId.AMOY_V2_TESTNET,
+//     contractName: 'RONIN',
+// }
 
 // To connect all the above chains to each other, we need the following pathways:
 // Base <-> Arbitrum
@@ -65,20 +65,20 @@ const pathways: TwoWayConfig[] = [
         [1, 1], // [A to B confirmations, B to A confirmations]
         [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
     ],
-    [
-        bscContract, // Chain A contract
-        polygonContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
-        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
-    ],
-    [
-        etheriumContract, // Chain A contract
-        polygonContract, // Chain B contract
-        [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
-        [1, 1], // [A to B confirmations, B to A confirmations]
-        [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
-    ]
+    // [
+    //     bscContract, // Chain A contract
+    //     polygonContract, // Chain B contract
+    //     [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+    //     [1, 1], // [A to B confirmations, B to A confirmations]
+    //     [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    // ],
+    // [
+    //     etheriumContract, // Chain A contract
+    //     baseContract, // Chain B contract
+    //     [['LayerZero Labs'], []], // [ requiredDVN[], [ optionalDVN[], threshold ] ]
+    //     [1, 1], // [A to B confirmations, B to A confirmations]
+    //     [EVM_ENFORCED_OPTIONS, EVM_ENFORCED_OPTIONS], // Chain B enforcedOptions, Chain A enforcedOptions
+    // ]
     
 ]
 
@@ -86,7 +86,21 @@ export default async function () {
     // Generate the connections config based on the pathways
     const connections = await generateConnectionsConfig(pathways)
     return {
-        contracts: [{ contract: bscContract },{ contract: etheriumContract},{ contract: polygonContract }],
+        contracts: [
+            { 
+                contract: etheriumContract,
+                config: {
+                    // delegate: '0xb87a472325C42BfC137499539C1A966Bce9ce10A',
+                    // owner: '0xCc462b02DAa187B1d3Ba0ce823260794AD9Aaf38'
+                },
+            },
+            {
+                contract: bscContract,
+                config: {
+                    // delegate: '0xb87a472325C42BfC137499539C1A966Bce9ce10A',
+                },
+            }
+    ],
         connections,
     }
 }
