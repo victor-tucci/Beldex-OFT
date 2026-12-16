@@ -41,8 +41,6 @@ const baseaccounts: HttpNetworkAccountsUserConfig | undefined = MNEMONIC
       ? [PRIVATE_KEY_BASE]
       : undefined
 
-console.log(`Using accounts config: ${accounts != null ? JSON.stringify(accounts) : 'none'}`)
-
 if (accounts == null) {
     console.warn(
         'Could not find MNEMONIC or PRIVATE_KEY environment variables. It will not be possible to execute transactions in your example.'
@@ -74,12 +72,18 @@ const config: HardhatUserConfig = {
         },
         'sepolia-testnet': {
             eid: EndpointId.SEPOLIA_V2_TESTNET,
-            url: process.env.RPC_URL_BASE_SEPOLIA || 'https://1rpc.io/sepolia',
+            url: process.env.RPC_URL_SEPOLIA || 'https://eth-sepolia-testnet.api.pocket.network',
             accounts,
         },
         'bsc-testnet': {
             eid: EndpointId.BSC_V2_TESTNET,
             url: process.env.RPC_URL_BSC || 'https://bsc-testnet-rpc.publicnode.com',
+            accounts,
+        },
+        'bsc-mainnet': {
+            chainId: 56,
+            eid: EndpointId.BSC_V2_MAINNET,
+            url: process.env.RPC_URL_BSC_MAINNET || 'https://bsc-rpc.publicnode.com',
             accounts,
         },
         'polygonAmoy': {
@@ -98,22 +102,11 @@ const config: HardhatUserConfig = {
         },
     },
     sourcify: {
-        enabled: true
+        // The installed Hardhat verifier calls the retired Sourcify v1 API.
+        enabled: false,
     },
     etherscan: {
-        apiKey: {
-            bscTestnet: process.env.API_KEY || '', // your key from polygonscan.com
-        },
-        customChains: [
-            {
-            network: "bsc-testnet",       // must match your --network name
-            chainId: 97,               // ✅ REQUIRED for V2 API
-            urls: {
-                apiURL: "https://api.etherscan.io/v2/api?chainid=97", // Polygon Amoy V2 API endpoint
-                browserURL: "https://amoy.polygonscan.com"      // Explorer base URL
-            },
-            },
-        ],
+        apiKey: process.env.ETHERSCAN_API_KEY?.trim() || process.env.API_KEY?.trim() || '',
     },
 
 }
