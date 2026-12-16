@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: UNLICENSED
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.22;
 
 import { PausableUpgradeable } from "@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol";
@@ -38,7 +38,7 @@ contract BELDEXV2 is PausableUpgradeable, UUPSUpgradeable, OFTUpgradeable {
 
     /// @notice The only address permitted to call {mint}. Distinct from owner.
     address public mintAuthority;
-    
+
     event Mint(address indexed to, uint256 value);
     event Burn(address indexed from, uint256 value);
     event MintAuthorityUpdated(address indexed previousAuthority, address indexed newAuthority);
